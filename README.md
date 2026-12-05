@@ -1,23 +1,27 @@
-# Програмний комплекс адаптивної обфускації .NET-збірок
+# Adaptive obfuscation for .NET assemblies
 
-Вихідний код до дисертації «Інформаційна технологія захисту програмного коду з використанням штучного інтелекту». Комплекс описує фрагменти керованої збірки, формує план за прогнозами навчених моделей і реєструє результати перевірки кандидатів.
+This repository contains the source code for a dissertation on using artificial intelligence to protect software code. The software extracts features from fragments of Common Intermediate Language (CIL) code, uses predictions from trained models to select obfuscation strategies for each fragment, and records which candidate transformations pass validation.
 
-| Каталог | Призначення |
+## Repository layout
+
+| Directory | Purpose |
 | --- | --- |
-| `src/Obfuscator` | Читання CIL, виділення ознак і виконання операцій над збіркою |
-| `src/AdaptiveObfuscator` | Консольна оболонка для запуску обробки |
-| `src/eval/models` | Підготовка даних, базові моделі та вибір стратегій |
-| `src/eval/deploy` | Сценарії запуску та вихідний код демонстраційного проєкту DemoLib |
-| `src/SampleLib`, `src/SampleLib.Tests` | Тестова бібліотека й відповідний проєкт тестів |
+| `src/Obfuscator` | Reads CIL, extracts fragment features, and transforms assemblies. |
+| `src/AdaptiveObfuscator` | Provides the command-line interface for processing an assembly. |
+| `src/eval/models` | Prepares model inputs, implements the base models, and selects strategies. |
+| `src/eval/deploy` | Contains the launch scripts and the source code for the `DemoLib` example. |
+| `src/SampleLib`, `src/SampleLib.Tests` | Provide a sample library and its functional tests. |
 
-## Збірка двигуна
+## Build the engine
 
-З кореня репозиторію за наявності .NET SDK 10 виконайте
+With the .NET 10 SDK installed, run the following command from the repository root.
 
 ```powershell
 dotnet build .\src\Obfuscator\Obfuscator.csproj -c Release
 ```
 
-## Дані для застосування навчених моделей
+## Use the trained models
 
-Консольний сценарій очікує Python-середовище в `src/eval/models/.venv`. Версії пакетів наведено в `src/eval/models/requirements-models.txt`. Для прогнозування потрібен сумісний окремий комплект `src/eval/models/prod` з файлами `manifest.json`, `ae.pt`, `lstm.pt`, `transformer.pt` і `gb.joblib`. Цей репозиторій містить програмний код. Навчені моделі та експериментальні набори даних до нього не включено.
+The launcher expects a Python environment at `src/eval/models/.venv`. Package versions are listed in `src/eval/models/requirements-models.txt`.
+
+To run inference, place a compatible set of model files in `src/eval/models/prod`. The required files are `manifest.json`, `ae.pt`, `lstm.pt`, `transformer.pt`, and `gb.joblib`. The trained models and experimental datasets are kept separately from the source code.
