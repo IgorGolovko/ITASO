@@ -1,0 +1,12 @@
+# Phase-C features-MLP baseline — CPU-only. Resolved for Python 3.14 (cp314 wheels).
+--extra-index-url https://download.pytorch.org/whl/cpu
+numpy==2.5.1
+onnx==1.22.0
+onnxruntime==1.28.0
+onnxscript==0.7.1
+pytest==9.1.1
+scikit-learn==1.9.0    # Phase-E meta-learners (F_π: GB/MLP/linear)
+scipy==1.18.0          # scikit-learn dependency
+skl2onnx==1.20.0
+torch==2.13.0+cpu
+transformers>=4.44
