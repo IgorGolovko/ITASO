@@ -1,6 +1,6 @@
 # Adaptive obfuscation for .NET assemblies
 
-This repository contains the source code for a dissertation on using artificial intelligence to protect software code. The software extracts features from fragments of Common Intermediate Language (CIL) code, uses predictions from trained models to select obfuscation strategies for each fragment, and records which candidate transformations pass validation.
+This repository contains the source code accompanying the dissertation *Information Technology for Adaptive Software Obfuscation*. The software extracts features from fragments of Common Intermediate Language (CIL) code, uses predictions from trained models to select obfuscation strategies for each fragment, and records which candidate transformations pass validation.
 
 ## Repository layout
 
